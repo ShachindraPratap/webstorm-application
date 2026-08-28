@@ -1,0 +1,37 @@
+:root {
+    --primary: #415f91;
+    --on-primary: #ffffff;
+    --primary-container: #d6e3ff;
+    --on-primary-container: #284777;
+    --secondary: #565f71;
+    --on-secondary: #ffffff;
+    --secondary-container: #dae2f9;
+    --on-secondary-container: #3e4759;
+    --tertiary: #705575;
+    --on-tertiary: #ffffff;
+    --tertiary-container: #fad8fd;
+    --on-tertiary-container: #573e5c;
+    --surfce-dim: #d9d9e0;
+    --surface: #f9f9ff;
+    --on-surface: #191c20;
+    --surface-container: #ededf4;
+}
+
+:root.dark {
+    --primary: #aac7ff;
+    --on-primary: #0a305f;
+    --primary-container: #284777;
+    --on-primary-container: #d6e3ff;
+    --secondary: #bec6dc;
+    --on-secondary: #283141;
+    --secondary-container: #3e4759;
+    --on-secondary-container: #dae2f9;
+    --tertiary: #ddbce0;
+    --on-tertiary: #3f2844;
+    --tertiary-container: #573e5c;
+    --on-tertiary-container: #fad8fd;
+    --surfce-dim: #111318;
+    --surface: #111318;
+    --on-surface: #e2e2e9;
+    --surface-container: #1d2024;
+}
