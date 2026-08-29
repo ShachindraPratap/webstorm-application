@@ -6,7 +6,6 @@
     } from "$lib/types.svelte";
     import { BarChart, defaultChartPadding } from "layerchart";
     import "@fontsource/lexend";
-
     const today: Date = new Date();
     let formattedToday = (() => {
         const yyyy: number = today.getFullYear();
@@ -16,6 +15,29 @@
         return formattedDate;
     })();
 
+    const days: string[] = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+    ];
+    const months: string[] = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+    ];
     let isDarkTheme = $state(false);
     let isLoading = $state(false);
     let todayScreenTime = $state(0);
@@ -113,10 +135,21 @@
         </button>
     </div>
     <div style="display:flex;flex-direction: column;">
-        <div style="font-size:1.4rem;">Today is.. {formattedToday}</div>
-        <div>today's screen time:</div>
         <div class="screen-time">
-            {todayScreenTime / 1000} Minutes
+            <div style="font-size:1.4rem;">
+                <span style="font-weight:800;"
+                    >{days[today.getDay()]}, {months[today.getMonth()]}
+                    {today.getDate()}</span
+                ><br />
+            </div>
+            <span
+                style="
+        font-size: 3rem;
+        font-weight: bold;
+        padding: 0.5rem;
+        border-radius: 2rem;
+        margin: 0.6rem;">{todayScreenTime / 1000}m</span
+            > <span style="font-size:0.8rem;">total screen time</span>
         </div>
     </div>
     {#if userAppsScreenTime?.length === 0}
@@ -146,9 +179,7 @@
                             style="display:flex;justify-content:space-between;"
                         >
                             <span> {userAppScreenTime.appName}</span>
-                            <span
-                                >{userAppScreenTime.durationMinutes} Minutes</span
-                            >
+                            <span>{userAppScreenTime.durationMinutes} m</span>
                         </div>
                     </div>
                 {/each}
@@ -184,7 +215,7 @@
         padding: 0.4rem;
         border-radius: 2rem;
     }
-    .dashboard-file-input{
+    .dashboard-file-input {
         color: var(--on-primary-container);
         font-family: lexend;
     }
@@ -242,8 +273,8 @@
         margin: 0.6rem;
     }
     .screen-time {
-        color: var(--on-secondary);
-        background-color: var(--secondary);
+        color: var(--on-primary-container);
+        background-color: var(--primary-container);
         font-size: 3rem;
         padding: 0.5rem;
         border-radius: 2rem;
